@@ -58,3 +58,8 @@ This project bundles ("vendors") code from the following projects:
 
    miauth is itself a Python port of NinebotCrypto
    (https://github.com/scooterhacking/NinebotCrypto).
+
+Leaflet 1.9.4 (assets/leaflet): Copyright (c) 2010-2023 Volodymyr Agafonkin;
+Copyright (c) 2010-2011 CloudMade. BSD-2-Clause, license included alongside it.
+Map data: OpenStreetMap contributors, ODbL. Attribution displayed on map.
+Map tiles: https://tile.openstreetmap.org, subject to OSMF tile usage policy.

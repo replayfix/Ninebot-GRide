@@ -49,3 +49,45 @@ validacion segun firmware; no equivalen a mediciones independientes.
 
 AGPL-3.0-or-later. Ver LICENSE y NOTICE. Crypto.java es un port de miauth
 NbCrypto (Copyright 2021 Daljeet Nandha), obtenido a traves de ha-ninebot.
+
+Version 0.3.0: mapa GPS integrado y modo de conduccion
+---------------------------------------------------
+Mapa > Activar GPS solicita ubicacion precisa o aproximada. Para registrar
+un trazado util se recomienda precisa; la app descarta puntos con precision
+peor de 50 m. Ubicacion del telefono debe estar activada. El GPS utiliza un
+servicio en primer plano con notificacion propia, independiente del servicio
+Bluetooth. Deten GPS y Bluetooth al finalizar. Puede continuar con pantalla
+apagada, sujeto a las restricciones de Android/fabricante.
+
+Leaflet 1.9.4 esta incluido localmente, con su licencia BSD-2-Clause.
+Las imagenes del mapa se descargan de https://tile.openstreetmap.org unicamente
+al activar GPS y disponer de una posicion. Se incluye atribucion visible,
+User-Agent identificado y cache normal del WebView. No hay precarga ni mapas
+offline. Servicio sin garantia de disponibilidad, pensado para uso ligero.
+El proveedor recibe IP y zonas consultadas. El trazado GPS y destino no se
+suben a un servidor de rutas. Se guardan archivos gps_FECHA.jsonl privados;
+Exportar ultimo trazado GPS permite guardarlos donde el usuario elija.
+GPS y telemetria tienen registros independientes.
+
+Destino: toca el mapa o introduce latitud/longitud. La linea discontinua y
+su distancia son EN LINEA RECTA, no una ruta por calles. No hay busqueda de
+direcciones, instrucciones de giro, voz ni deteccion de vias aptas para scooters.
+Esas funciones requieren un proveedor de rutas adicional y no se simulan.
+El trazado azul es la trayectoria GPS que ya recorriste, no una ruta sugerida.
+La vista conserva hasta unos 5000 puntos recientes; el registro en archivo
+conserva los puntos recibidos. La distancia GPS excluye saltos no plausibles.
+
+Modo: consulta controlador 20/75. No se asume la correspondencia de codigos
+entre firmware. En Sistema, con el scooter detenido, pon ECO en el tablero,
+espera una lectura del codigo y pulsa ECO. Repite para D y S/SPORT. La tabla
+se guarda en preferencias locales, y el nombre se muestra automaticamente
+bajo el velocimetro segun el codigo Bluetooth. Si dos modos dan el mismo codigo,
+no puede distinguirlos este registro; comparte ese resultado para revisar el
+mapa del firmware. S y Sport son el mismo modo. No cambia ajustes del vehiculo.
+Una lectura de modo de mas de 15 segundos se muestra como no actualizada.
+
+Validacion 0.3.0: APK compilado y firma verificada. Pruebas de interfaz con
+GPS simulado, trazado de dos puntos, destino/distancia directa, coordenadas
+invalidas, cambios ECO/Sport por codigos calibrados y almacenamiento WebView
+bloqueado. Cinco apartados sin desbordamiento ni errores JS a 412px. No se
+ha probado GPS/servicio/permisos ni modos de esta version en Android real.

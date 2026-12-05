@@ -68,7 +68,7 @@ public final class BleClient {
   }catch(TimeoutException e){synchronized(this){put(values,id,JSONObject.NULL);listener.update(state);}}
  }
  void poll() throws Exception{int cycle=0;int empty=0;while(!stopped&&linked){long start=SystemClock.elapsedRealtime();long before=state.optLong("lastUpdate");
-  value("speed",0x20,0x26,2,"speed");value("battery",0x22,0x32,2,"percent");value("voltage",0x22,0x34,2,"cent");value("current",0x22,0x33,2,"current");
+  value("speed",0x20,0x26,2,"speed");value("rideModeRaw",0x20,0x75,2,"raw");value("battery",0x22,0x32,2,"percent");value("voltage",0x22,0x34,2,"cent");value("current",0x22,0x33,2,"current");
   if(cycle%5==0){value("range",0x20,0x24,2,"cent");value("rangePredicted",0x20,0x25,2,"cent");value("controllerBattery",0x20,0x22,2,"percent");value("temperature",0x20,0x3e,2,"temp");value("batteryTemps",0x22,0x35,2,"temps");value("odometer",0x20,0x29,4,"km");value("trip",0x20,0xb7,2,"cent");value("capacity",0x22,0x31,2,"raw");value("error",0x20,0x1b,2,"raw");}
   if(cycle==0){value("esc",0x20,0x1a,2,"fw");value("ble",0x20,0x68,2,"fw");value("designCapacity",0x22,0x18,2,"raw");}
   empty=state.optLong("lastUpdate")==before?empty+1:0;if(empty>=2)throw new Exception("Sin lecturas válidas");cycle++;long wait=1000-(SystemClock.elapsedRealtime()-start);if(wait>0)Thread.sleep(wait);
