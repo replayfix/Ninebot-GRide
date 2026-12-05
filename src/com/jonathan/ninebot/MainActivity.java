@@ -9,6 +9,8 @@ public class MainActivity extends Activity {
  void alert(String s){new AlertDialog.Builder(this).setMessage(s).setPositiveButton("Aceptar",null).show();}
  public void onRequestPermissionsResult(int r,String[] p,int[] results){super.onRequestPermissionsResult(r,p,results);if(permitted())connect(pendingAddress);else alert("Se necesitan permisos de dispositivos cercanos para conectar.");}
  class Bridge {
+  @JavascriptInterface public void saveAddress(String address){if(address.matches("(?i)([0-9a-f]{2}:){5}[0-9a-f]{2}"))getSharedPreferences("gride",MODE_PRIVATE).edit().putString("address",address).apply();}
+  @JavascriptInterface public String savedAddress(){return getSharedPreferences("gride",MODE_PRIVATE).getString("address","");}
   @JavascriptInterface public void checkUpdates(){runOnUiThread(()->Updates.check(MainActivity.this));}
   @JavascriptInterface public void connect(String address){runOnUiThread(()->MainActivity.this.connect(address));}
   @JavascriptInterface public void stop(){runOnUiThread(()->{stopService(new Intent(MainActivity.this,RideService.class));getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);});}

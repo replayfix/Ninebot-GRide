@@ -20,8 +20,9 @@ if (!(Test-Path $KeyStore)) { throw 'Signing keystore not found' }
 if (!$env:GRIDE_STORE_PASSWORD) { throw 'Set GRIDE_STORE_PASSWORD' }
 if (!$env:GRIDE_KEY_PASSWORD) { $env:GRIDE_KEY_PASSWORD=$env:GRIDE_STORE_PASSWORD }
 if (!$env:GRIDE_KEY_ALIAS) { $env:GRIDE_KEY_ALIAS='g2ride' }
-& "$tools\apksigner.bat" sign --ks $KeyStore --ks-key-alias $env:GRIDE_KEY_ALIAS --ks-pass env:GRIDE_STORE_PASSWORD --key-pass env:GRIDE_KEY_PASSWORD --out "$PSScriptRoot\..\Ninebot-GRide-v0.2.0.apk" "$build\aligned.apk"
+& "$tools\apksigner.bat" sign --ks $KeyStore --ks-key-alias $env:GRIDE_KEY_ALIAS --ks-pass env:GRIDE_STORE_PASSWORD --key-pass env:GRIDE_KEY_PASSWORD --out "$PSScriptRoot\..\Ninebot-GRide-v0.2.1.apk" "$build\aligned.apk"
 if($LASTEXITCODE){throw 'sign failed'}
-& "$tools\apksigner.bat" verify --verbose "$PSScriptRoot\..\Ninebot-GRide-v0.2.0.apk"
+& "$tools\apksigner.bat" verify --verbose "$PSScriptRoot\..\Ninebot-GRide-v0.2.1.apk"
+
 
 
