@@ -1,0 +1,9 @@
+package com.jonathan.ninebot;
+import android.app.*;import android.content.*;import android.os.*;import org.json.*;import java.io.*;
+public class RideService extends Service {
+ static volatile RideService instance;static volatile String snapshot="{}";BleClient client;long saved=0;File log;
+ public void onCreate(){super.onCreate();instance=this;NotificationManager nm=getSystemService(NotificationManager.class);nm.createNotificationChannel(new NotificationChannel("ride","Conexión con el scooter",NotificationManager.IMPORTANCE_LOW));Intent open=new Intent(this,MainActivity.class);PendingIntent pi=PendingIntent.getActivity(this,0,open,PendingIntent.FLAG_IMMUTABLE);Intent stop=new Intent(this,RideService.class).setAction("stop");PendingIntent ps=PendingIntent.getService(this,1,stop,PendingIntent.FLAG_IMMUTABLE);Notification n=new Notification.Builder(this,"ride").setSmallIcon(android.R.drawable.stat_sys_data_bluetooth).setContentTitle("G2 Ride · telemetría activa").setContentText("Lectura Bluetooth en curso. Toca para abrir.").setContentIntent(pi).setOngoing(true).addAction(new Notification.Action.Builder(null,"Desconectar",ps).build()).build();startForeground(10,n);log=new File(getFilesDir(),"recorrido_"+System.currentTimeMillis()+".jsonl");client=new BleClient(this,s->{snapshot=s.toString();if(System.currentTimeMillis()-saved>=1000&&s.optBoolean("connected")){saved=System.currentTimeMillis();try(FileWriter writer=new FileWriter(log,true)){writer.write(snapshot+"\n");}catch(IOException ignored){}}});}
+ public int onStartCommand(Intent i,int flags,int id){if(i!=null&&"stop".equals(i.getAction())){stopSelf();return START_NOT_STICKY;}if(i!=null)client.start(i.getStringExtra("address"));return START_NOT_STICKY;}
+ public IBinder onBind(Intent i){return null;}
+ public void onDestroy(){if(client!=null)client.stop();instance=null;stopForeground(true);super.onDestroy();}
+}

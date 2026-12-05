@@ -1,0 +1,7 @@
+# Local Android build artifacts
+build/
+*.apk
+*.jks
+*.keystore
+local.properties
+*.jsonl
