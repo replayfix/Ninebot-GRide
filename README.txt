@@ -91,3 +91,14 @@ GPS simulado, trazado de dos puntos, destino/distancia directa, coordenadas
 invalidas, cambios ECO/Sport por codigos calibrados y almacenamiento WebView
 bloqueado. Cinco apartados sin desbordamiento ni errores JS a 412px. No se
 ha probado GPS/servicio/permisos ni modos de esta version en Android real.
+
+Version 0.3.1: estados de conexion
+---------------------------------
+Desconectado: solo Conectar, verde. Intento activo: Cancelar conexion, rojo.
+Sesion autenticada y primera lectura BLE confirmada: check animado y solo
+Desconectar, rojo. La direccion se bloquea durante el intento/sesion.
+Se usa sessionReady del cliente BLE para no confundir un enlace GATT con una
+sesion autenticada. Al reconectar se oculta el check; al terminar vuelve
+Conectar. Datos sin actualizar siguen marcados como tales.
+Prueba UI cubre los estados y los colores. APK compilado y firmado, pendiente
+confirmar el flujo en Android real. No se modifica el protocolo del scooter.

@@ -18,7 +18,7 @@ public final class BleClient {
  CountDownLatch connection,descriptor; int connectionStatus=0;
  BleClient(Context c,Listener l){context=c;listener=l;put(state,"values",values);put(state,"stamps",stamps);}
  static void put(JSONObject o,String k,Object v){try{o.put(k,v);}catch(Exception ignored){}}
- synchronized void status(String s){put(state,"status",s);put(state,"connected",linked);put(state,"active",!stopped);listener.update(state);}
+ synchronized void status(String s){put(state,"status",s);put(state,"connected",linked);put(state,"sessionReady",ready);put(state,"active",!stopped);listener.update(state);}
  void start(String a){if(!stopped)return;address=a;stopped=false;new Thread(this::run,"G2-BLE").start();}
  void stop(){stopped=true;linked=false;ready=false;if(gatt!=null){try{gatt.disconnect();gatt.close();}catch(Exception ignored){}}status("Desconectado · datos anteriores");}
  void run(){int attempts=0;while(!stopped){try{connect();poll();attempts=0;}catch(Exception e){ready=false;linked=false;lastSpeedTime=0;status("Sin datos: "+(e.getMessage()==null?e.getClass().getSimpleName():e.getMessage()));if(stopped)break;if(++attempts>3){stopped=true;status("No se pudo reconectar. Enciende el scooter y conecta de nuevo.");break;}status("Reconectando "+attempts+"/3…");try{Thread.sleep(2500);}catch(Exception ignored){}}finally{if(gatt!=null){try{gatt.close();}catch(Exception ignored){}}}}}
