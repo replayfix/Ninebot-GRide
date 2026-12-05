@@ -1,10 +1,10 @@
 {
-  "tag_name": "v0.3.2",
-  "body": "Corrige la busqueda de actualizaciones: indice publico directo, sin usar la API REST de GitHub. Añade enlace alternativo a Releases si falla la consulta. Conserva mapa, modos y botones verde/rojo.",
+  "tag_name": "v0.3.3",
+  "body": "Corrige el mapa en blanco causado por rutas de recursos del APK en Windows. Leaflet y CSS ahora se empaquetan con rutas compatibles con Android.",
   "assets": [
     {
-      "name": "Ninebot-GRide-v0.3.2.apk",
-      "browser_download_url": "https://github.com/replayfix/Ninebot-GRide/releases/download/v0.3.2/Ninebot-GRide-v0.3.2.apk"
+      "name": "Ninebot-GRide-v0.3.3.apk",
+      "browser_download_url": "https://github.com/replayfix/Ninebot-GRide/releases/download/v0.3.3/Ninebot-GRide-v0.3.3.apk"
     }
   ]
 }

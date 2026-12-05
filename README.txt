@@ -113,3 +113,14 @@ El APK aun se descarga de Releases y Android valida su firma al instalar.
 Si falla la consulta, ofrece Abrir Releases en navegador. Puede fallar por
 red o bloqueo del proveedor; el cambio no garantiza disponibilidad universal.
 La 0.2.1 que mostro HTTP 403 debe actualizarse manualmente a la 0.3.2.
+
+Version 0.3.3: mapa en blanco
+---------------------------
+Se corrigen rutas de recursos del APK generado en Windows: aapt2 almacenaba
+assets/leaflet\leaflet.js y CSS con barras inversas, que Android no resuelve.
+El script normaliza las entradas ZIP a / antes de firmar. Verificacion del APK:
+sin entradas con barras inversas y presencia exacta de los recursos Leaflet.
+Prueba del panel realizada usando los recursos EXTRAIDOS del APK firmado,
+con GPS simulado y tiles de red bloqueados deliberadamente: carga Leaflet,
+controles, trazado, destino y modos. Falta verificar descarga de tiles y GPS
+en el telefono. Si Leaflet no carga, el estado GPS ya no oculta ese error.
