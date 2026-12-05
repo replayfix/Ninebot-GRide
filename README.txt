@@ -102,3 +102,14 @@ sesion autenticada. Al reconectar se oculta el check; al terminar vuelve
 Conectar. Datos sin actualizar siguen marcados como tales.
 Prueba UI cubre los estados y los colores. APK compilado y firmado, pendiente
 confirmar el flujo en Android real. No se modifica el protocolo del scooter.
+
+Version 0.3.2: actualizador sin API REST
+--------------------------------------
+Desde esta version el boton consulta directamente update.json en main mediante
+raw.githubusercontent.com. No usa la API REST de GitHub ni necesita token.
+Cuando publiques una nueva Release, actualiza tambien update.json con tag_name,
+body y assets/browser_download_url. Conservar formato de version semantica.
+El APK aun se descarga de Releases y Android valida su firma al instalar.
+Si falla la consulta, ofrece Abrir Releases en navegador. Puede fallar por
+red o bloqueo del proveedor; el cambio no garantiza disponibilidad universal.
+La 0.2.1 que mostro HTTP 403 debe actualizarse manualmente a la 0.3.2.

@@ -1,0 +1,10 @@
+{
+  "tag_name": "v0.3.2",
+  "body": "Corrige la busqueda de actualizaciones: indice publico directo, sin usar la API REST de GitHub. Añade enlace alternativo a Releases si falla la consulta. Conserva mapa, modos y botones verde/rojo.",
+  "assets": [
+    {
+      "name": "Ninebot-GRide-v0.3.2.apk",
+      "browser_download_url": "https://github.com/replayfix/Ninebot-GRide/releases/download/v0.3.2/Ninebot-GRide-v0.3.2.apk"
+    }
+  ]
+}
